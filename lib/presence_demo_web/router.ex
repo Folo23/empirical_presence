@@ -18,6 +18,8 @@ defmodule PresenceDemoWeb.Router do
     pipe_through :browser
 
     get "/", PageController, :home
+
+    live "/room/:room_id", DemoRoom
   end
 
   # Other scopes may use custom stacks.
