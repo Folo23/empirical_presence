@@ -33,14 +33,12 @@ Frances)
         :others,
         DemoRoomPresence.list(room_id)
         |> Map.delete(params["name"])
-        |> Map.keys()
+        |> Enum.map(fn {name, %{metas: metas}} -> {name, length(metas)} end)
       )
 
     if connected?(socket) do
       DemoRoomPresence.track(self(), room_id, params["name"], %{})
     end
-
-    dbg(DemoRoomPresence.list(room_id))
 
     {:ok, socket}
   end
@@ -55,8 +53,8 @@ Frances)
           <h2 class="card-title border-b-1">You</h2>
           <span>{@name}</span>
           <h2 class="card-title border-b-1">Others</h2>
-          <ul :for={other <- @others}>
-            <li>{other}</li>
+          <ul :for={{other, metas} <- @others}>
+            <li>{other} | {metas}</li>
           </ul>
         </div>
       </div>
