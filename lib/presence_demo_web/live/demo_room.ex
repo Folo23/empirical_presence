@@ -1,4 +1,5 @@
 defmodule PresenceDemoWeb.DemoRoom do
+  alias PresenceDemoWeb.DemoRoomPresence
   use PresenceDemoWeb, :live_view
 
   @sample_names ~w(Nico
@@ -15,9 +16,7 @@ Kayleigh
 Frances)
 
   @impl true
-  def mount(params, _session, socket) do
-    others = ["Grinkus", "Tinkus", "Blinkus", "Pinkus"]
-
+  def mount(params = %{"room_id" => room_id}, _session, socket) do
     socket =
       if Map.has_key?(params, "name") do
         assign(socket, :name, params["name"])
@@ -30,7 +29,18 @@ Frances)
           to: ~p"/room/#{params["room_id"]}?name=#{name_w_number}"
         )
       end
-      |> assign(:others, others)
+      |> assign(
+        :others,
+        DemoRoomPresence.list(room_id)
+        |> Map.delete(params["name"])
+        |> Map.keys()
+      )
+
+    if connected?(socket) do
+      DemoRoomPresence.track(self(), room_id, params["name"], %{})
+    end
+
+    dbg(DemoRoomPresence.list(room_id))
 
     {:ok, socket}
   end
