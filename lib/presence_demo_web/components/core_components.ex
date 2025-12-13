@@ -30,6 +30,90 @@ defmodule PresenceDemoWeb.CoreComponents do
 
   alias Phoenix.LiveView.JS
 
+  attr :colors, :list, doc: "the list of colors to display"
+
+  def color_menu(assigns) do
+    ~H"""
+    <div>
+      <div class="dropdown">
+        <div tabindex="0" role="button" class="btn">Choose your color</div>
+        <ul
+          tabindex="-1"
+          class="dropdown-content menu bg-base-100 rounded-box z-1 p-0 w-full shadow-sm"
+        >
+          <%= for color <- @colors do %>
+            <li>
+              <div
+                class="flex items-center w-full justify-between"
+                phx-click="color_selected"
+                phx-value-color={color}
+              >
+                <span>{color}</span>
+                <span class={"size-4 bg-#{color}-700 rounded-full"}></span>
+              </div>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+    """
+  end
+
+  attr :device_types, :list, doc: "the list of devices to choose from"
+
+  def device_menu(assigns) do
+    ~H"""
+    <div>
+      <div class="dropdown">
+        <div tabindex="0" role="button" class="btn">Choose your device</div>
+        <ul
+          tabindex="-1"
+          class="dropdown-content menu bg-base-100 rounded-box z-1 p-0 w-full shadow-sm"
+        >
+          <%= for device_type <- @device_types do %>
+            <li>
+              <span phx-click="device_selected" phx-value-device={device_type}>
+                {device_type}
+              </span>
+            </li>
+          <% end %>
+        </ul>
+      </div>
+    </div>
+    """
+  end
+
+  attr :username, :string, doc: "the name of the connected user"
+  attr :presence_data, :map, doc: "the presence data"
+
+  def connection_card(assigns) do
+    ~H"""
+    <div class="card bg-base-300">
+      <div class="card-body p-1 gap-0 align-center">
+        <div class="flex px-2 gap-2 items-center">
+          <h2 class="card-title text-sm font-bold">{@username}</h2>
+          <span class={"size-4 bg-#{@presence_data.color}-700 rounded-full"}></span>
+        </div>
+        <table class="table table-xs overflow-x-auto">
+          <thead>
+            <th>phx_ref</th>
+            <th>device_type</th>
+          </thead>
+          <tbody>
+            <%= for %{phx_ref: phx_ref, device_type: device_type} <-
+              @presence_data.metas do %>
+              <tr>
+                <td>{phx_ref}</td>
+                <td>{device_type}</td>
+              </tr>
+            <% end %>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    """
+  end
+
   @doc """
   Renders flash notices.
 

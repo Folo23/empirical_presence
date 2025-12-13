@@ -12,6 +12,7 @@ defmodule PresenceDemo.Application do
       {DNSCluster,
        query: Application.get_env(:presence_demo, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: PresenceDemo.PubSub},
+      PresenceDemo.ColorStoringGenserver,
       PresenceDemoWeb.DemoRoomPresence,
       # Start a worker by calling: PresenceDemo.Worker.start_link(arg)
       # {PresenceDemo.Worker, arg},
