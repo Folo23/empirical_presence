@@ -45,7 +45,7 @@ defmodule PresenceDemoWeb.CoreComponents do
             <li>
               <div
                 class="flex items-center w-full justify-between"
-                phx-click="color_selected"
+                phx-click={JS.push("color_selected") |> JS.focus(to: ".flex")}
                 phx-value-color={color}
               >
                 <span>{color}</span>
@@ -72,7 +72,10 @@ defmodule PresenceDemoWeb.CoreComponents do
         >
           <%= for device_type <- @device_types do %>
             <li>
-              <span phx-click="device_selected" phx-value-device={device_type}>
+              <span
+                phx-click={JS.push("device_selected") |> JS.focus(to: ".flex")}
+                phx-value-device={device_type}
+              >
                 {device_type}
               </span>
             </li>
