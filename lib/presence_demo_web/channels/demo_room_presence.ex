@@ -21,7 +21,44 @@ defmodule PresenceDemoWeb.DemoRoomPresence do
     |> Map.new()
   end
 
-  def handle_metas(_topic, _diff, _presences, state) do
+  def handle_metas(topic, %{joins: joins, leaves: leaves}, presences, state) do
+    if not Enum.empty?(leaves) do
+      Phoenix.PubSub.local_broadcast(
+        PresenceDemo.PubSub,
+        "presence:#{topic}",
+        {__MODULE__, {:removes, leaves}}
+      )
+    end
+
+    if not Enum.empty?(joins) do
+      Phoenix.PubSub.local_broadcast(
+        PresenceDemo.PubSub,
+        "presence:#{topic}",
+        {__MODULE__, {:joins, joins}}
+      )
+    end
+
+    for {presence_id, _data} <- leaves,
+        not Map.has_key?(presences, presence_id) do
+      Phoenix.PubSub.local_broadcast(
+        PresenceDemo.PubSub,
+        "presence:#{topic}",
+        {__MODULE__, {:left, presence_id}}
+      )
+    end
+
     {:ok, state}
+  end
+
+  def subscribe_and_track(topic, name, metas) do
+    Phoenix.PubSub.subscribe(PresenceDemo.PubSub, "presence:#{topic}")
+
+    track(self(), topic, name, metas)
+  end
+
+  def update_metas(topic, name, meta_updates) do
+    update(self(), topic, name, fn current_meta ->
+      Map.merge(current_meta, meta_updates)
+    end)
   end
 end

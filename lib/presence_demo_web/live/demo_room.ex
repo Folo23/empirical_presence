@@ -48,7 +48,7 @@ defmodule PresenceDemoWeb.DemoRoom do
 
     socket =
       if connected?(socket) do
-        DemoRoomPresence.track(self(), room_id, params["name"], %{
+        DemoRoomPresence.subscribe_and_track(room_id, params["name"], %{
           device_type: Enum.random(@sample_devices)
         })
 
@@ -99,11 +99,10 @@ defmodule PresenceDemoWeb.DemoRoom do
 
   @impl true
   def handle_event("device_selected", %{"device" => device}, socket) do
-    DemoRoomPresence.update(
-      self(),
+    DemoRoomPresence.update_metas(
       socket.assigns.room_id,
       socket.assigns.name,
-      fn meta -> Map.put(meta, :device_type, device) end
+      %{device_type: device}
     )
 
     {:noreply, socket}
@@ -114,5 +113,106 @@ defmodule PresenceDemoWeb.DemoRoom do
     PresenceDemo.ColorStoringGenserver.set_color(socket.assigns.name, color)
 
     {:noreply, socket}
+  end
+
+  @impl true
+  def handle_info(
+        {PresenceDemoWeb.DemoRoomPresence, {:removes, removed_presences}},
+        socket
+      ) do
+    {current_removes, other_removes} =
+      Map.split(removed_presences, [socket.assigns.name])
+
+    new_presence_data =
+      if not Enum.empty?(current_removes) do
+        to_remove =
+          current_removes[socket.assigns.name].metas
+          |> Enum.map(& &1.phx_ref)
+          |> MapSet.new()
+
+        Map.update(socket.assigns.presence_data, :metas, nil, fn metas ->
+          Enum.reject(metas, &MapSet.member?(to_remove, &1.phx_ref))
+        end)
+      else
+        socket.assigns.presence_data
+      end
+
+    new_others =
+      Enum.map(socket.assigns.others, fn {other_id, other_data} ->
+        if Map.has_key?(other_removes, other_id) do
+          phx_refs_to_remove =
+            other_removes[other_id].metas
+            |> Enum.map(& &1.phx_ref)
+            |> MapSet.new()
+
+          new_metas =
+            Enum.reject(
+              other_data.metas,
+              &MapSet.member?(phx_refs_to_remove, &1.phx_ref)
+            )
+
+          {other_id, %{other_data | metas: new_metas}}
+        else
+          {other_id, other_data}
+        end
+      end)
+      |> Map.new()
+
+    {:noreply,
+     assign(socket, :presence_data, new_presence_data)
+     |> assign(:others, new_others)}
+  end
+
+  @impl true
+  def handle_info(
+        {PresenceDemoWeb.DemoRoomPresence, {:joins, joined_presences}},
+        socket
+      ) do
+    {current_joins, other_joins} =
+      Map.split(joined_presences, [socket.assigns.name])
+
+    new_presence =
+      if not Enum.empty?(current_joins) do
+        Map.merge(
+          socket.assigns.presence_data,
+          current_joins[socket.assigns.name],
+          fn
+            :metas, old_metas, new_metas ->
+              (old_metas ++ new_metas) |> Enum.dedup()
+
+            _key, _old_value, new_value ->
+              new_value
+          end
+        )
+      else
+        socket.assigns.presence_data
+      end
+
+    new_others =
+      if not Enum.empty?(other_joins) do
+        Map.merge(socket.assigns.others, other_joins, fn
+          :metas, old_metas, new_metas ->
+            old_metas ++ new_metas
+
+          _key, _old_value, new_value ->
+            new_value
+        end)
+      else
+        socket.assigns.others
+      end
+
+    {:noreply,
+     assign(socket, :presence_data, new_presence) |> assign(:others, new_others)}
+  end
+
+  @impl true
+  def handle_info(
+        {PresenceDemoWeb.DemoRoomPresence, {:left, departed_presence_id}},
+        socket
+      ) do
+    {:noreply,
+     update(socket, :others, fn other_presences ->
+       Map.delete(other_presences, departed_presence_id)
+     end)}
   end
 end
