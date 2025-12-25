@@ -1,0 +1,27 @@
+#+title: Readme
+
+A small demo project I made to explore how Phoenix Presence works. 
+
+* Installation and Setup
+I use [[https://mise.jdx.dev/][mise]] to manage my Elixir and Erlang versions. To install the proper versions of each, ensure =mise= is configured for your shell, then run ~mise install~.
+
++ Run ~mix setup~ to install and setup dependencies
++ Start the Phoenix endpoint with ~mix phx.server~ or inside IEx with ~iex -S mix phx.server~
+
+Visit [[http://localhost:4000][localhost:4000]] from your browser to see how it works.
+
+* Design
+This project was created to explore how Phoenix Presence works, particularly when used in conjunction with Phoenix Liveview. It is designed to make it easy to open multiple browser tabs, with tab each corresponding to a separate Liveview. Each Liveview is tracked by Phoenix Presence, and lists the other users online in the room (Presence topic) along with the client connections for each user. Every connection has two user-changeable attributes described below.
+
+** Color
+Mimics an attribute that a user might use to customize their profile. It is stored in a user pseudonym-keyed map in a ~GenServer~ that is started as a singleton process as part of the application's supervision tree. It is updated via the ~fetch/2~ callback. This means changing it does not instantaneously cause any changes to be propogated to the other Liveviews connected to the room. Only when the ~fetch/2~ callback is called due to some other action will the user's color be updated.
+
+** Device
+Mimics types of client devices a user could be connected with. It is stored in the ~:metas~ key for the connection. Changing it causes the Liveview to update its state using the ~update/4~ callback and should be instantaneously propogated across all clients connected to the same room.
+
+* Usage and Bugs
+** Usage
+Visit [[http://localhost:4000][localhost:4000]] to get redirected to a random room under a random user pseudonym. Click the links in the top-left corner to open more tabs under the same, different users, or new rooms. Configure your browser windows so that many of them are visible at the same time. Then try closing and opening new tabs or changing the device and color selections for different users to see how these changes propogate to the other clients connected to the Presence. Add ~dbg()~ statements to the ~handle_metas/4~ and ~fetch/2~ callbacks to observe how and when they're being called.
+
+** Bugs
++ Opening a new tab for the same user does does not cause the new client connection to appear under that user's card in the "Others" section for other users.
