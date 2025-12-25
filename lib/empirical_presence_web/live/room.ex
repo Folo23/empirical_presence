@@ -1,5 +1,5 @@
-defmodule EmpiricalPresenceWeb.DemoRoom do
-  alias EmpiricalPresenceWeb.DemoRoomPresence
+defmodule EmpiricalPresenceWeb.Room do
+  alias EmpiricalPresenceWeb.RoomPresence
   use EmpiricalPresenceWeb, :live_view
 
   @sample_names ~w(Nico Isabella Aileen Jeremy Josue Kylan Bella
@@ -48,11 +48,11 @@ defmodule EmpiricalPresenceWeb.DemoRoom do
 
     socket =
       if connected?(socket) do
-        DemoRoomPresence.subscribe_and_track(room_id, params["name"], %{
+        RoomPresence.subscribe_and_track(room_id, params["name"], %{
           device_type: Enum.random(@sample_devices)
         })
 
-        presence_data = DemoRoomPresence.list(room_id)
+        presence_data = RoomPresence.list(room_id)
 
         assign(
           socket,
@@ -115,7 +115,7 @@ defmodule EmpiricalPresenceWeb.DemoRoom do
 
   @impl true
   def handle_event("device_selected", %{"device" => device}, socket) do
-    DemoRoomPresence.update_metas(
+    RoomPresence.update_metas(
       socket.assigns.room_id,
       socket.assigns.name,
       %{device_type: device}
@@ -136,7 +136,7 @@ defmodule EmpiricalPresenceWeb.DemoRoom do
 
   @impl true
   def handle_info(
-        {EmpiricalPresenceWeb.DemoRoomPresence, {:removes, removed_presences}},
+        {EmpiricalPresenceWeb.RoomPresence, {:removes, removed_presences}},
         socket
       ) do
     {current_removes, other_removes} =
@@ -184,7 +184,7 @@ defmodule EmpiricalPresenceWeb.DemoRoom do
 
   @impl true
   def handle_info(
-        {EmpiricalPresenceWeb.DemoRoomPresence, {:joins, joined_presences}},
+        {EmpiricalPresenceWeb.RoomPresence, {:joins, joined_presences}},
         socket
       ) do
     {current_joins, other_joins} =
@@ -226,7 +226,7 @@ defmodule EmpiricalPresenceWeb.DemoRoom do
 
   @impl true
   def handle_info(
-        {EmpiricalPresenceWeb.DemoRoomPresence, {:left, departed_presence_id}},
+        {EmpiricalPresenceWeb.RoomPresence, {:left, departed_presence_id}},
         socket
       ) do
     {:noreply,

@@ -14,7 +14,7 @@ defmodule EmpiricalPresence.Application do
          Application.get_env(:empirical_presence, :dns_cluster_query) || :ignore},
       {Phoenix.PubSub, name: EmpiricalPresence.PubSub},
       EmpiricalPresence.ColorStoringGenserver,
-      EmpiricalPresenceWeb.DemoRoomPresence,
+      EmpiricalPresenceWeb.RoomPresence,
       # Start a worker by calling: EmpiricalPresence.Worker.start_link(arg)
       # {EmpiricalPresence.Worker, arg},
       # Start to serve requests, typically the last entry

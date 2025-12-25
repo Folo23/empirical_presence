@@ -19,7 +19,7 @@ defmodule EmpiricalPresenceWeb.Router do
 
     get "/", PageController, :home
 
-    live "/room/:room_id", DemoRoom
+    live "/room/:room_id", Room
   end
 
   # Other scopes may use custom stacks.

@@ -1,4 +1,4 @@
-defmodule EmpiricalPresenceWeb.DemoRoomPresence do
+defmodule EmpiricalPresenceWeb.RoomPresence do
   @moduledoc """
   Provides presence tracking to channels and processes.
 
