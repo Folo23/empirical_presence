@@ -74,9 +74,17 @@ defmodule PresenceDemoWeb.DemoRoom do
     ~H"""
     <div class="h-dvh flex flex-col p-3">
       <div class="flex justify-between">
-        <div>
-          <button class="btn">New tab with same user</button>
-          <button class="btn">New tab with different user</button>
+        <div class="flex gap-2">
+          <.link
+            class="btn"
+            target="_blank"
+            navigate={~p"/room/#{@room_id}?name=#{@name}"}
+          >
+            New tab with same user
+          </.link>
+          <.link class="btn" target="_blank" navigate={~p"/room/#{@room_id}"}>
+            New tab with different user
+          </.link>
         </div>
         <Layouts.theme_toggle />
       </div>
