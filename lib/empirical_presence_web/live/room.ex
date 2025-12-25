@@ -85,6 +85,9 @@ defmodule EmpiricalPresenceWeb.Room do
           <.link class="btn" target="_blank" navigate={~p"/room/#{@room_id}"}>
             New tab with different user
           </.link>
+          <.link class="btn" target="_blank" navigate={~p"/"}>
+            New tab with different user in a different room
+          </.link>
         </div>
         <Layouts.theme_toggle />
       </div>
