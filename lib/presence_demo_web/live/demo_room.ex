@@ -72,25 +72,33 @@ defmodule PresenceDemoWeb.DemoRoom do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.theme_toggle />
-    <div class="flex h-dvh justify-center items-center">
-      <div class="card card-md w-96 bg-base-200">
-        <div class="card-body p-3">
-          <h2 class="card-title border-b-1">You</h2>
-          <div class="flex justify-between">
-            <.color_menu colors={@colors} />
-            <.device_menu device_types={@device_types} />
+    <div class="h-dvh flex flex-col p-3">
+      <div class="flex justify-between">
+        <div>
+          <button class="btn">New tab with same user</button>
+          <button class="btn">New tab with different user</button>
+        </div>
+        <Layouts.theme_toggle />
+      </div>
+      <div class="flex h-full justify-center items-center">
+        <div class="card card-md w-96 bg-base-200">
+          <div class="card-body p-3">
+            <h2 class="card-title border-b-1">You</h2>
+            <div class="flex justify-between">
+              <.color_menu colors={@colors} />
+              <.device_menu device_types={@device_types} />
+            </div>
+            <.connection_card username={@name} presence_data={@presence_data} />
+            <h2 class="card-title border-b-1">Others</h2>
+            <ul :for={{other_username, other_presence_data} <- @others}>
+              <li>
+                <.connection_card
+                  username={other_username}
+                  presence_data={other_presence_data}
+                />
+              </li>
+            </ul>
           </div>
-          <.connection_card username={@name} presence_data={@presence_data} />
-          <h2 class="card-title border-b-1">Others</h2>
-          <ul :for={{other_username, other_presence_data} <- @others}>
-            <li>
-              <.connection_card
-                username={other_username}
-                presence_data={other_presence_data}
-              />
-            </li>
-          </ul>
         </div>
       </div>
     </div>
