@@ -1,5 +1,5 @@
-defmodule PresenceDemoWeb.PageController do
-  use PresenceDemoWeb, :controller
+defmodule EmpiricalPresenceWeb.PageController do
+  use EmpiricalPresenceWeb, :controller
 
   def home(conn, _params) do
     redirect(conn, to: ~p"/room/#{random_room_string()}")

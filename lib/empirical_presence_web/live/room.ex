@@ -1,6 +1,6 @@
-defmodule PresenceDemoWeb.DemoRoom do
-  alias PresenceDemoWeb.DemoRoomPresence
-  use PresenceDemoWeb, :live_view
+defmodule EmpiricalPresenceWeb.DemoRoom do
+  alias EmpiricalPresenceWeb.DemoRoomPresence
+  use EmpiricalPresenceWeb, :live_view
 
   @sample_names ~w(Nico Isabella Aileen Jeremy Josue Kylan Bella
   Miya Sidney Kailey Kayleigh Frances)
@@ -126,14 +126,17 @@ defmodule PresenceDemoWeb.DemoRoom do
 
   @impl true
   def handle_event("color_selected", %{"color" => color}, socket) do
-    PresenceDemo.ColorStoringGenserver.set_color(socket.assigns.name, color)
+    EmpiricalPresence.ColorStoringGenserver.set_color(
+      socket.assigns.name,
+      color
+    )
 
     {:noreply, socket}
   end
 
   @impl true
   def handle_info(
-        {PresenceDemoWeb.DemoRoomPresence, {:removes, removed_presences}},
+        {EmpiricalPresenceWeb.DemoRoomPresence, {:removes, removed_presences}},
         socket
       ) do
     {current_removes, other_removes} =
@@ -181,7 +184,7 @@ defmodule PresenceDemoWeb.DemoRoom do
 
   @impl true
   def handle_info(
-        {PresenceDemoWeb.DemoRoomPresence, {:joins, joined_presences}},
+        {EmpiricalPresenceWeb.DemoRoomPresence, {:joins, joined_presences}},
         socket
       ) do
     {current_joins, other_joins} =
@@ -223,7 +226,7 @@ defmodule PresenceDemoWeb.DemoRoom do
 
   @impl true
   def handle_info(
-        {PresenceDemoWeb.DemoRoomPresence, {:left, departed_presence_id}},
+        {EmpiricalPresenceWeb.DemoRoomPresence, {:left, departed_presence_id}},
         socket
       ) do
     {:noreply,

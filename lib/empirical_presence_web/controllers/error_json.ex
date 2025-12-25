@@ -1,4 +1,4 @@
-defmodule PresenceDemoWeb.ErrorJSON do
+defmodule EmpiricalPresenceWeb.ErrorJSON do
   @moduledoc """
   This module is invoked by your endpoint in case of errors on JSON requests.
 

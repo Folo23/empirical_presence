@@ -1,4 +1,4 @@
-defmodule PresenceDemoWeb.DemoRoomPresence do
+defmodule EmpiricalPresenceWeb.DemoRoomPresence do
   @moduledoc """
   Provides presence tracking to channels and processes.
 
@@ -6,10 +6,10 @@ defmodule PresenceDemoWeb.DemoRoomPresence do
   docs for more details.
   """
   use Phoenix.Presence,
-    otp_app: :presence_demo,
-    pubsub_server: PresenceDemo.PubSub
+    otp_app: :empirical_presence,
+    pubsub_server: EmpiricalPresence.PubSub
 
-  alias PresenceDemo.ColorStoringGenserver
+  alias EmpiricalPresence.ColorStoringGenserver
 
   def init(_opts), do: {:ok, %{}}
 
@@ -24,7 +24,7 @@ defmodule PresenceDemoWeb.DemoRoomPresence do
   def handle_metas(topic, %{joins: joins, leaves: leaves}, presences, state) do
     if not Enum.empty?(leaves) do
       Phoenix.PubSub.local_broadcast(
-        PresenceDemo.PubSub,
+        EmpiricalPresence.PubSub,
         "presence:#{topic}",
         {__MODULE__, {:removes, leaves}}
       )
@@ -32,7 +32,7 @@ defmodule PresenceDemoWeb.DemoRoomPresence do
 
     if not Enum.empty?(joins) do
       Phoenix.PubSub.local_broadcast(
-        PresenceDemo.PubSub,
+        EmpiricalPresence.PubSub,
         "presence:#{topic}",
         {__MODULE__, {:joins, joins}}
       )
@@ -41,7 +41,7 @@ defmodule PresenceDemoWeb.DemoRoomPresence do
     for {presence_id, _data} <- leaves,
         not Map.has_key?(presences, presence_id) do
       Phoenix.PubSub.local_broadcast(
-        PresenceDemo.PubSub,
+        EmpiricalPresence.PubSub,
         "presence:#{topic}",
         {__MODULE__, {:left, presence_id}}
       )
@@ -51,7 +51,7 @@ defmodule PresenceDemoWeb.DemoRoomPresence do
   end
 
   def subscribe_and_track(topic, name, metas) do
-    Phoenix.PubSub.subscribe(PresenceDemo.PubSub, "presence:#{topic}")
+    Phoenix.PubSub.subscribe(EmpiricalPresence.PubSub, "presence:#{topic}")
 
     track(self(), topic, name, metas)
   end

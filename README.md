@@ -1,4 +1,4 @@
-# PresenceDemo
+# EmpiricalPresence
 
 To start your Phoenix server:
 

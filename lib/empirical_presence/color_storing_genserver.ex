@@ -1,4 +1,4 @@
-defmodule PresenceDemo.ColorStoringGenserver do
+defmodule EmpiricalPresence.ColorStoringGenserver do
   use GenServer
 
   @colors ~w(red orange yellow lime cyan blue violet fuchsia rose)

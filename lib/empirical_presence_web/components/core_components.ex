@@ -1,4 +1,4 @@
-defmodule PresenceDemoWeb.CoreComponents do
+defmodule EmpiricalPresenceWeb.CoreComponents do
   @moduledoc """
   Provides core UI components.
 
@@ -617,9 +617,9 @@ defmodule PresenceDemoWeb.CoreComponents do
     # uncommenting and adjusting the following code:
 
     # if count = opts[:count] do
-    #   Gettext.dngettext(PresenceDemoWeb.Gettext, "errors", msg, msg, count, opts)
+    #   Gettext.dngettext(EmpiricalPresenceWeb.Gettext, "errors", msg, msg, count, opts)
     # else
-    #   Gettext.dgettext(PresenceDemoWeb.Gettext, "errors", msg, opts)
+    #   Gettext.dgettext(EmpiricalPresenceWeb.Gettext, "errors", msg, opts)
     # end
 
     Enum.reduce(opts, msg, fn {key, value}, acc ->

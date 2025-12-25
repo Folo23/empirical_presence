@@ -1,11 +1,11 @@
-defmodule PresenceDemoWeb.Router do
-  use PresenceDemoWeb, :router
+defmodule EmpiricalPresenceWeb.Router do
+  use EmpiricalPresenceWeb, :router
 
   pipeline :browser do
     plug :accepts, ["html"]
     plug :fetch_session
     plug :fetch_live_flash
-    plug :put_root_layout, html: {PresenceDemoWeb.Layouts, :root}
+    plug :put_root_layout, html: {EmpiricalPresenceWeb.Layouts, :root}
     plug :protect_from_forgery
     plug :put_secure_browser_headers
   end
@@ -14,7 +14,7 @@ defmodule PresenceDemoWeb.Router do
     plug :accepts, ["json"]
   end
 
-  scope "/", PresenceDemoWeb do
+  scope "/", EmpiricalPresenceWeb do
     pipe_through :browser
 
     get "/", PageController, :home
@@ -23,7 +23,7 @@ defmodule PresenceDemoWeb.Router do
   end
 
   # Other scopes may use custom stacks.
-  # scope "/api", PresenceDemoWeb do
+  # scope "/api", EmpiricalPresenceWeb do
   #   pipe_through :api
   # end
 end

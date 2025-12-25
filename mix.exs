@@ -1,9 +1,9 @@
-defmodule PresenceDemo.MixProject do
+defmodule EmpiricalPresence.MixProject do
   use Mix.Project
 
   def project do
     [
-      app: :presence_demo,
+      app: :empirical_presence,
       version: "0.1.0",
       elixir: "~> 1.15",
       elixirc_paths: elixirc_paths(Mix.env()),
@@ -20,7 +20,7 @@ defmodule PresenceDemo.MixProject do
   # Type `mix help compile.app` for more information.
   def application do
     [
-      mod: {PresenceDemo.Application, []},
+      mod: {EmpiricalPresence.Application, []},
       extra_applications: [:logger, :runtime_tools, :observer, :wx]
     ]
   end
@@ -77,12 +77,12 @@ defmodule PresenceDemo.MixProject do
       ],
       "assets.build": [
         "compile",
-        "tailwind presence_demo",
-        "esbuild presence_demo"
+        "tailwind empirical_presence",
+        "esbuild empirical_presence"
       ],
       "assets.deploy": [
-        "tailwind presence_demo --minify",
-        "esbuild presence_demo --minify",
+        "tailwind empirical_presence --minify",
+        "esbuild empirical_presence --minify",
         "phx.digest"
       ],
       precommit: [

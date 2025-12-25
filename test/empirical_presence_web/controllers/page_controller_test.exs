@@ -1,5 +1,5 @@
-defmodule PresenceDemoWeb.PageControllerTest do
-  use PresenceDemoWeb.ConnCase
+defmodule EmpiricalPresenceWeb.PageControllerTest do
+  use EmpiricalPresenceWeb.ConnCase
 
   test "GET /", %{conn: conn} do
     conn = get(conn, ~p"/")

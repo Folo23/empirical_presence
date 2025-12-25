@@ -6,7 +6,7 @@ import Config
 # The watchers configuration can be used to run external
 # watchers to your application. For example, we can use it
 # to bundle .js and .css sources.
-config :presence_demo, PresenceDemoWeb.Endpoint,
+config :empirical_presence, EmpiricalPresenceWeb.Endpoint,
   # Binding to loopback ipv4 address prevents access from other machines.
   # Change to `ip: {0, 0, 0, 0}` to allow access from other machines.
   http: [ip: {127, 0, 0, 1}],
@@ -18,8 +18,8 @@ config :presence_demo, PresenceDemoWeb.Endpoint,
   watchers: [
     esbuild:
       {Esbuild, :install_and_run,
-       [:presence_demo, ~w(--sourcemap=inline --watch)]},
-    tailwind: {Tailwind, :install_and_run, [:presence_demo, ~w(--watch)]}
+       [:empirical_presence, ~w(--sourcemap=inline --watch)]},
+    tailwind: {Tailwind, :install_and_run, [:empirical_presence, ~w(--watch)]}
   ]
 
 # ## SSL Support
@@ -46,20 +46,20 @@ config :presence_demo, PresenceDemoWeb.Endpoint,
 # different ports.
 
 # Reload browser tabs when matching files change.
-config :presence_demo, PresenceDemoWeb.Endpoint,
+config :empirical_presence, EmpiricalPresenceWeb.Endpoint,
   live_reload: [
     web_console_logger: true,
     patterns: [
       # Static assets, except user uploads
       ~r"priv/static/(?!uploads/).*\.(js|css|png|jpeg|jpg|gif|svg)$"E,
       # Router, Controllers, LiveViews and LiveComponents
-      ~r"lib/presence_demo_web/router\.ex$"E,
-      ~r"lib/presence_demo_web/(controllers|live|components)/.*\.(ex|heex)$"E
+      ~r"lib/empirical_presence_web/router\.ex$"E,
+      ~r"lib/empirical_presence_web/(controllers|live|components)/.*\.(ex|heex)$"E
     ]
   ]
 
 # Enable dev routes for dashboard and mailbox
-config :presence_demo, dev_routes: true
+config :empirical_presence, dev_routes: true
 
 # Do not include metadata nor timestamps in development logs
 config :logger, :default_formatter, format: "[$level] $message\n"

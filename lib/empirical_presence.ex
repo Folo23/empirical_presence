@@ -1,6 +1,6 @@
-defmodule PresenceDemo do
+defmodule EmpiricalPresence do
   @moduledoc """
-  PresenceDemo keeps the contexts that define your domain
+  EmpiricalPresence keeps the contexts that define your domain
   and business logic.
 
   Contexts are also responsible for managing your data, regardless
